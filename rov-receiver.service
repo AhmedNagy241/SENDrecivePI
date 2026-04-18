@@ -1,0 +1,29 @@
+[Unit]
+Description=ROV Pi5 Receiver (UDP -> Nano router)
+# wait until USB serial devices are likely enumerated
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# ---- EDIT THIS LINE to match the user you use on the Pi ----
+User=rov
+WorkingDirectory=/home/rov
+
+# path to the script
+ExecStart=/usr/bin/python3 /home/rov/pi5_receiver.py
+
+# restart policy: always bring it back up
+Restart=always
+RestartSec=2
+
+# give USB a moment to settle after boot before first attempt
+ExecStartPre=/bin/sleep 3
+
+# log stdout/stderr to journalctl
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
